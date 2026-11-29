@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdint.h>
+#include <iostream>
 
 namespace itch {
     struct SystemEvent {
@@ -8,6 +9,11 @@ namespace itch {
         uint16_t trackingNumber;
         uint64_t timestamp;
         uint8_t eventCode;
+
+        // TODO: Remove this
+        void debug() {
+            std::cout << "S SystemEvent ts=" << timestamp << " locate=" << stockLocate << " event=" << eventCode << std::endl;
+        }
     };
 
     struct StockDirectory {
